@@ -24,6 +24,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        {/* MusicKit JS for client-side authorize()/playback. Note: initClient.ts now guards against */}
+        {/* the race where this script loads before initMusicKit() attaches its event listener. */}
+        <script async src="https://js-cdn.music.apple.com/musickit/v3/musickit.js" />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
