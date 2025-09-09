@@ -9,11 +9,14 @@ import { env } from "../../../../../../../env";
 
 export const runtime = "nodejs";
 // キャッシュ：日次で十分（お好みで）
-export const revalidate = 60 * 60 * 24;
+// Next.js requires a numeric literal here (no expressions)
+export const revalidate = 86400; // 60 * 60 * 24
 
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
+// Next 15 types: context.params is now a Promise<{ id: string }>
+export async function GET(_req: Request, context: { params: Promise<{ id: string }> }) {
+  const { id } = await context.params;
   const token = signDevToken();
-  const url = `https://api.music.apple.com/v1/catalog/${env.DEFAULT_STOREFRONT}/artists/${params.id}/views/top-songs`;
+  const url = `https://api.music.apple.com/v1/catalog/${env.DEFAULT_STOREFRONT}/artists/${id}/views/top-songs`;
   const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
   if (!res.ok) {
     const text = await res.text();

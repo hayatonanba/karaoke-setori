@@ -18,12 +18,12 @@ export async function upsertAppleLink({ deviceId, storefront, userTokenEnc }: Up
       deviceId,
       storefront,
       userTokenEnc,
-      createdAt: now,
-      lastSeenAt: now,
+      createdAt: new Date(now),
+      lastSeenAt: new Date(now),
     })
     .onConflictDoUpdate({
       target: appleLinks.deviceId,
-      set: { storefront, userTokenEnc, lastSeenAt: now },
+      set: { storefront, userTokenEnc, lastSeenAt: new Date(now) },
     });
 }
 

@@ -4,10 +4,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { initMusicKit, authorizeAndGetStorefront } from "@/lib/musickit/initClient";
 import { loadTTL, saveTTL } from "@/lib/storage/ttlIndexedDb";
 
-// NOTE: スワイプ初期カードの /api/me/seed/tracks は未実装。
-// MusicKit の /v1/me/... をクライアントから扱う前提のため、まずはカタログ Top Songs のみで MVP を成立させています。
-// 認可済みなら将来的に MusicKit.getInstance() を使って /v1/me/recent/... 等から初期カードを生成してください。
-
 type Artist = { id: string; name: string; artwork?: { url: string } };
 type Song = { id: string; attributes?: { name?: string; artistName?: string; durationInMillis?: number; previews?: { url: string }[] } };
 

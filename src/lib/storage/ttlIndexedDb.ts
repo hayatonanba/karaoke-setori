@@ -4,22 +4,30 @@
 type Stored<T> = { v: T; createdAt: number };
 
 export function saveTTL<T>(key: string, value: T) {
-  const rec: Stored<T> = { v: value, createdAt: Date.now() };
-  localStorage.setItem(key, JSON.stringify(rec));
+  // SSR/Edge など window が無い環境では何もしない
+  if (typeof window === "undefined") return;
+  try {
+    const rec: Stored<T> = { v: value, createdAt: Date.now() };
+    window.localStorage.setItem(key, JSON.stringify(rec));
+  } catch {
+    // storage 不可時は無視（プライベートモード等）
+  }
 }
 
 export function loadTTL<T>(key: string, ttlMs = 7 * 24 * 60 * 60 * 1000): T | null {
-  const raw = localStorage.getItem(key);
+  // SSR/Edge など window が無い環境では保存値なし扱い
+  if (typeof window === "undefined") return null;
+  const raw = window.localStorage.getItem(key);
   if (!raw) return null;
   try {
     const rec = JSON.parse(raw) as Stored<T>;
     if (Date.now() - rec.createdAt > ttlMs) {
-      localStorage.removeItem(key);
+      window.localStorage.removeItem(key);
       return null;
     }
     return rec.v;
   } catch {
-    localStorage.removeItem(key);
+    window.localStorage.removeItem(key);
     return null;
   }
 }

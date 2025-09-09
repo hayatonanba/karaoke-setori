@@ -4,7 +4,8 @@ import { signDevToken } from "@/server/apple/devToken";
 import { env } from "../../../../../env";
 
 export const runtime = "nodejs";
-export const revalidate = 60 * 60 * 24; // 日次キャッシュ（任意）
+// Next.js requires a numeric literal here (no expressions)
+export const revalidate = 86400; // 60 * 60 * 24 日次キャッシュ
 
 const Query = z.object({
   term: z.string().min(1),
